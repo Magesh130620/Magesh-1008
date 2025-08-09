@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body.list {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container.list {
+            width: 100%;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: #007BFF;
+            color: #fff;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background-color: #f0f9ff;
+        }
+        tr:nth-child(odd) {
+            background-color: #e6f7ff;
+        }
+        tr:hover {
+            background-color: #cde7ff;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        a.btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: #fff;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            margin: 0 10px;
+        }
+        a.btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body class="list">
+<div class="container list">
+    <h2>My Bookings</h2>
+
+    {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Dress Type</th>
+                    <th>Laundry Date</th> <!-- Changed header text here -->
+                    <th>Status</th>
+                    <th>Booked Date</th>
+                    <th>Booked Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.name }}</td>
+                    <td>{{ booking.phone }}</td>
+                    <td>{{ booking.get_dress_type_display }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td style="color: {% if booking.status == 'Finished' %}green{% else %}orange{% endif %}; font-weight: bold;">
+                        {{ booking.status }}
+                    </td>
+                    <td>{{ booking.created_at|date:"d-m-Y" }}</td>
+                    <td>{{ booking.created_at|time:"H:i:s" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; color: #555;">No bookings found.</p>
+    {% endif %}
+
+    <div class="actions">
+        <a href="{% url 'bookings:create_booking' %}" class="btn">➕ New Booking</a>
+        <a href="{% url 'bookings:logout' %}" class="btn">Logout</a>
+    </div>
+</div>
+</body>
+</html>

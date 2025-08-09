@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Booking</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 40px; }
+    .card {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 { margin-top: 0; color: #2d3748; }
+    .row { margin-bottom: 12px; }
+    .label { font-weight: bold; }
+    a.btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 15px;
+      background: #2d3748;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    a.btn:hover { background: #4a5568; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Booking Confirmed ✅</h2>
+    <div class="row"><span class="label">Name:</span> {{ booking.name }}</div>
+    <div class="row"><span class="label">Phone:</span> {{ booking.phone }}</div>
+    <div class="row"><span class="label">Dress Type:</span> {{ booking.get_dress_type_display }}</div>
+    <div class="row"><span class="label">Date:</span> {{ booking.date }}</div>
+    <div class="row"><span class="label">Status:</span> {{ booking.status }}</div>
+    <div class="row"><span class="label">Booked At:</span> {{ booking.created_at|date:"d-m-Y H:i:s" }}</div>
+    
+    <a href="{% url 'bookings:create_booking' %}" class="btn">➕ New Booking</a>
+    <a href="{% url 'bookings:logout' %}" class="btn">Logout</a>
+  </div>
+</body>
+</html>

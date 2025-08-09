@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Success</title>
+    <style>
+        body {
+            background: #f0f0f0;
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header {
+            color: #2d3748;
+            text-align: center;
+        }
+        .detail {
+            margin: 10px 0;
+        }
+        .label {
+            font-weight: bold;
+        }
+        .action {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn {
+            padding: 10px 15px;
+            background: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="header">Booking Created Successfully ✅</h2>
+        {% if booking %}
+            <div class="detail">
+                <span class="label">Name:</span> {{ booking.name }}
+            </div>
+            <div class="detail">
+                <span class="label">Phone:</span> {{ booking.phone }}
+            </div>
+            <div class="detail">
+                <span class="label">Dress Type:</span> {{ booking.get_dress_type_display }}
+            </div>
+            <div class="detail">
+                <span class="label">Date:</span> {{ booking.date }}
+            </div>
+            <div class="detail">
+                <span class="label">Status:</span> {{ booking.status }}
+            </div>
+            <div class="detail">
+                <span class="label">Booked At:</span> {{ booking.created_at|date:"d-m-Y H:i:s" }}
+            </div>
+        {% else %}
+            <p>No booking data found.</p>
+        {% endif %}
+        <div class="action">
+            <a href="{% url 'bookings:create_booking' %}" class="btn">➕ New Booking</a>
+        </div>
+    </div>
+</body>
+</html>

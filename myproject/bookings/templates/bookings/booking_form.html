@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Booking</title>
+    <style>
+        /* Blue-teal gradient background for a fresh booking vibe */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .form-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            width: 500px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0072ff;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .form-container form {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-container form input,
+        .form-container form select {
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-container form input:focus,
+        .form-container form select:focus {
+            border-color: #0072ff;
+            outline: none;
+        }
+        .form-container form button {
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0072ff;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .form-container form button:hover {
+            background-color: #005bb5;
+        }
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .links a {
+            text-decoration: none;
+            color: #0072ff;
+            margin: 0 10px;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Create Booking</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Enter your name" required>
+            <input type="tel" name="phone" placeholder="Enter your phone number" required>
+            <select name="dress_type" required>
+                <option value="" disabled selected>Choose Dress Type</option>
+                <option value="shirt">Shirt</option>
+                <option value="pant">Pant</option>
+                <option value="saree">Saree</option>
+                <option value="bedsheet">Bedsheet</option>
+                <option value="towel">Towel</option>
+                <option value="t-shirt">T-Shirt</option>
+                <option value="jeans">Jeans</option>
+                <option value="dhoti">Dhoti</option>
+                <option value="skirt">Skirt</option>
+                <option value="kurti">Kurti</option>
+                <option value="blazer">Blazer</option>
+                <option value="jacket">Jacket</option>
+                <option value="others">Others</option>
+            </select>
+            <input type="date" name="date" required>
+            <button type="submit">Book Now</button>
+        </form>
+        <div class="links">
+            <!-- Inga view bookings link remove pannirukken, only logout available -->
+            <a href="{% url 'bookings:logout' %}">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
