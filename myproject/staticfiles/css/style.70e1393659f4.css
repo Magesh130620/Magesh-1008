@@ -1,0 +1,198 @@
+/* Base styling for the body */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #8EC5FC, #E0C3FC);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+/* Full-width Fix */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Placeholder Styling */
+input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Popup Alert */
+.popup {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #4caf50;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+    animation: fadein 0.5s ease-out;
+}
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(-10px) translateX(-50%); }
+    to   { opacity: 1; transform: translateY(0) translateX(-50%); }
+}
+
+/* Animated Input */
+input:focus {
+    border-color: #007bff;
+    background: #f1faff;
+    transition: 0.3s ease-in-out;
+}
+
+/* List page styles moved from inline */
+body.list {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    margin: 0;
+    padding: 0;
+}
+.container.list {
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+}
+body.list h2 {
+    text-align: center;
+    color: #333;
+}
+th, td {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+th {
+    background-color: #007BFF;
+    color: #fff;
+    text-transform: uppercase;
+}
+tr:nth-child(even) {
+    background-color: #f0f9ff;
+}
+tr:nth-child(odd) {
+    background-color: #e6f7ff;
+}
+tr:hover {
+    background-color: #cde7ff;
+}
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+a.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: #fff;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    margin: 0 10px;
+}
+a.btn:hover {
+    background-color: #218838;
+}
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 0;
+}
+.page-link {
+    color: #007BFF;
+    text-decoration: none;
+    font-weight: bold;
+}
+.page-link:hover {
+    text-decoration: underline;
+}
+.page-info {
+    color: #555;
+}
+
+/* Container for centering content with a white background */
+.container {
+    width: 400px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Header styling */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4A90E2;
+}
+
+/* Form label and input styling */
+form label {
+    font-weight: bold;
+}
+form input[type="text"],
+form input[type="password"],
+form input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Button styling with hover effect */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4A90E2;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+button:hover {
+    background: #357ABD;
+}
+
+/* Message styling for errors and success */
+p.message {
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+p.message.error {
+    background: #ffe6e6;
+    color: #d8000c;
+}
+p.message.success {
+    background: #e6ffe6;
+    color: #4F8A10;
+}
+
+/* Link styling */
+a {
+    color: #4A90E2;
+    text-decoration: none;
+    font-weight: bold;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* Styling for booking list items */
+.booking-list li {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    list-style-type: none;
+}

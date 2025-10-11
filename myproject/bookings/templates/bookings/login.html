@@ -2,11 +2,10 @@
 <html>
 <head>
     <title>Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <style>
-        /* Use a bold purple gradient for a cool vibe */
         body {
-            margin: 0;
-            font-family: 'Arial', sans-serif;
             background: linear-gradient(45deg, #8e2de2, #4a00e0);
             display: flex;
             justify-content: center;
@@ -14,48 +13,8 @@
             height: 100vh;
             color: #fff;
         }
-        .login-container {
-            background: rgba(0, 0, 0, 0.6);
-            padding: 40px;
-            border-radius: 10px;
-            width: 350px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-        .login-container h2 {
-            margin-bottom: 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
-        .login-container form input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-        .login-container form button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            border: none;
-            border-radius: 5px;
-            background-color: #ff4081;
-            color: #fff;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        .login-container form button:hover {
-            background-color: #e91e63;
-        }
-        .message {
-            font-size: 14px;
-            margin-top: 10px;
-            color: #ffccbc;
-        }
     </style>
+    
 </head>
 <body>
     <div class="login-container">
