@@ -1,0 +1,31 @@
+online:
+  features:
+    - hour
+    - day_of_week
+    - is_weekend
+    - geo_distance_km
+    - file_bytes
+    - files_touched_1h
+    - file_ext_zip
+    - file_ext_csv
+    - file_ext_docx
+    - file_ext_pdf
+    - file_ext_pptx
+    - file_ext_xlsx
+    - device_corp
+    - device_personal
+    - action_login
+    - action_file_read
+    - action_file_write
+    - action_file_delete
+    - action_email_send
+    - action_db_query
+    - failed_login_1h
+    - avg_session_minutes
+    - priv_escalation_1d
+    - new_device_7d
+    - access_after_hours
+    - dept_engineering
+  model_path: artifacts/autoencoder.pt
+  scaler_path: artifacts/scaler.pkl
+  adwin_delta: 0.002
