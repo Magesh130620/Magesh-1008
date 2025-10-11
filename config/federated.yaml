@@ -1,0 +1,6 @@
+federated:
+  dataset_path: data/synthetic_events.parquet
+  num_clients: 5
+  local_epochs: 3
+  rounds: 5
+  model_out_dir: artifacts/federated
