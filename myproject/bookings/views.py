@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from .forms import BookingForm
 from .models import Booking
 
@@ -27,13 +28,29 @@ def create_booking(request):
 # Private: Only logged-in users can view their bookings
 @login_required
 def booking_list(request):
-    bookings = Booking.objects.filter(user=request.user)
-    # Optionally, update status automatically based on the laundry date
-    for booking in bookings:
-        if booking.date < date.today() and booking.status != "Finished":
-            booking.status = "Finished"
-            booking.save()
-    return render(request, 'bookings/booking_list.html', {'bookings': bookings})
+    # Bulk update finished statuses in a single query to avoid N database writes
+    Booking.objects.filter(
+        user=request.user,
+        date__lt=date.today(),
+    ).exclude(status="Finished").update(status="Finished")
+
+    bookings_qs = (
+        Booking.objects.filter(user=request.user)
+        .order_by('-created_at')
+    )
+
+    paginator = Paginator(bookings_qs, 20)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return render(
+        request,
+        'bookings/booking_list.html',
+        {
+            'bookings': page_obj,  # Page instance, iterable over bookings
+            'page_obj': page_obj,
+        },
+    )
 
 # Public: Display booking details after creation
 def booking_success(request, booking_id):

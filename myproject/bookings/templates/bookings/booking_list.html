@@ -4,70 +4,12 @@
 <head>
     <title>My Bookings</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <style>
-        body.list {
-            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        .container.list {
-            width: 100%;
-            padding: 30px;
-            box-sizing: border-box;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 30px;
-        }
-        th, td {
-            padding: 12px 15px;
-            border: 1px solid #ccc;
-            text-align: left;
-        }
-        th {
-            background-color: #007BFF;
-            color: #fff;
-            text-transform: uppercase;
-        }
-        tr:nth-child(even) {
-            background-color: #f0f9ff;
-        }
-        tr:nth-child(odd) {
-            background-color: #e6f7ff;
-        }
-        tr:hover {
-            background-color: #cde7ff;
-        }
-        .actions {
-            text-align: center;
-            margin-top: 30px;
-        }
-        a.btn {
-            display: inline-block;
-            text-decoration: none;
-            padding: 10px 20px;
-            background-color: #28a745;
-            color: #fff;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-            margin: 0 10px;
-        }
-        a.btn:hover {
-            background-color: #218838;
-        }
-    </style>
 </head>
 <body class="list">
 <div class="container list">
     <h2>My Bookings</h2>
 
-    {% if bookings %}
+    {% if page_obj.object_list %}
         <table>
             <thead>
                 <tr>
@@ -82,7 +24,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for booking in bookings %}
+                {% for booking in page_obj %}
                 <tr>
                     <td>{{ booking.id }}</td>
                     <td>{{ booking.name }}</td>
@@ -98,6 +40,15 @@
                 {% endfor %}
             </tbody>
         </table>
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo; Prev</a>
+            {% endif %}
+            <span class="page-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next &raquo;</a>
+            {% endif %}
+        </nav>
     {% else %}
         <p style="text-align: center; color: #555;">No bookings found.</p>
     {% endif %}
